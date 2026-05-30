@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HANS SYSTEM | Visitor Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #fcf9f5;
+            color: #1c1c1a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0ede9;
+        }
+        .gold-glow {
+            box-shadow: 0 4px 25px rgba(119, 90, 25, 0.08);
+        }
+        .active-tab-indicator {
+            height: 2px;
+            background: #775a19;
+            box-shadow: 0 1px 4px rgba(119, 90, 25, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1c1c1a",
+                    "primary-container": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "surface-container-low": "#f6f3ef",
+                    "secondary-fixed": "#ffdea5",
+                    "on-primary-fixed-variant": "#484646",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#e9c176",
+                    "surface": "#fcf9f5",
+                    "on-tertiary-container": "#848480",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#fed488",
+                    "surface-tint": "#605e5e",
+                    "tertiary-fixed": "#e4e2dd",
+                    "inverse-surface": "#31302e",
+                    "surface-dim": "#dcdad6",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#261900",
+                    "surface-container-highest": "#e5e2de",
+                    "outline-variant": "#cfc4c6",
+                    "primary-fixed": "#e6e1e1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "outline": "#7d7577",
+                    "on-primary-container": "#868383",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fcf9f5",
+                    "on-secondary-container": "#785a1a",
+                    "primary": "#775a19",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#eae8e4",
+                    "error-container": "#ffdad6",
+                    "secondary": "#775a19",
+                    "surface-variant": "#e5e2de",
+                    "tertiary-container": "#1b1c19",
+                    "surface-container": "#f0ede9",
+                    "tertiary": "#000000",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "inverse-primary": "#c9c6c5",
+                    "on-surface-variant": "#4c4547",
+                    "inverse-on-surface": "#f3f0ec",
+                    "primary-fixed-dim": "#c9c6c5",
+                    "on-tertiary-fixed": "#1b1c19",
+                    "surface-bright": "#fcf9f5",
+                    "on-background": "#1c1c1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "container-padding-desktop": "40px",
+                    "container-padding-mobile": "20px",
+                    "gutter": "24px",
+                    "stack-md": "24px",
+                    "unit": "8px",
+                    "stack-sm": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-sm": ["Inter"],
+                    "title-md": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex items-center justify-between px-container-padding-mobile py-4 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline/10 overflow-hidden">
+<img alt="Resident" class="w-full h-full object-cover" data-alt="A professional headshot of a sophisticated estate resident, captured in soft studio lighting with a neutral, high-end background. The visual style is crisp and modern, featuring deep blacks and subtle metallic textures that align with a premium concierge service identity. The mood is calm, reliable, and elite." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzjVBluHTXyki8M4I5VoYZTsQLxThmaZsWOXKGDR5iasirEHqQCgw7wAvCawYgbz4BpMAqKuqqD39Oz8kSzRIxsCCrqLN9Sq_TRv4a4mRiuQNK6X6Se0O7YFlgZQp2EBeBJJWqHlcYo6tJLpIo42dyUUNzCPemENF7oi1uxgPWXz36tD2xKlZcdkyAjuQjltwztoDe9RHJvqSbglk0o7W6WATXHQp9wVX7pmCHoqEyqjVpUD6Q1Kwe8o-OAMKqjO_l7UhET6huNps"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-widest text-primary">HANS SYSTEM</h1>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</button>
+</header>
+<main class="px-container-padding-mobile mt-stack-md">
+<!-- Hero Context -->
+<section class="mb-stack-md">
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-1">Estate Management</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Visitor Access Control</h2>
+</section>
+<!-- Segmented Control (Tabs) -->
+<div class="flex items-center border-b border-outline-variant/30 mb-stack-md">
+<button class="flex-1 py-4 text-center font-label-sm text-label-sm text-primary relative">
+                Active
+                <div class="absolute bottom-0 left-0 w-full active-tab-indicator"></div>
+</button>
+<button class="flex-1 py-4 text-center font-label-sm text-label-sm text-on-surface-variant/50 hover:text-on-surface transition-colors">
+                History
+            </button>
+<button class="flex-1 py-4 text-center font-label-sm text-label-sm text-on-surface-variant/50 hover:text-on-surface transition-colors">
+                All
+            </button>
+</div>
+<!-- Visitor List -->
+<div class="flex flex-col gap-gutter">
+<!-- Active Visitor Card 1 -->
+<div class="glass-card rounded-xl p-5 gold-glow relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase tracking-tighter text-on-surface-variant/60 mb-1">Family</span>
+<h3 class="font-title-md text-title-md text-on-surface">Juan Pérez</h3>
+</div>
+<span class="px-2.5 py-1 bg-secondary-container/30 border border-secondary/20 rounded-full text-[10px] font-bold text-secondary uppercase tracking-wider">Active</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-sm text-label-sm">Valid until 22:00</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span>
+<span class="font-label-sm text-label-sm">Gate 02</span>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 bg-on-surface-variant/10 py-2.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-on-surface-variant/20 transition-colors">Revoke</button>
+<button class="px-3.5 bg-secondary/10 border border-secondary/20 rounded-lg text-secondary hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined">qr_code_2</span>
+</button>
+</div>
+</div>
+<!-- Active Visitor Card 2 -->
+<div class="glass-card rounded-xl p-5 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase tracking-tighter text-on-surface-variant/60 mb-1">Friend</span>
+<h3 class="font-title-md text-title-md text-on-surface">Maria López</h3>
+</div>
+<span class="px-2.5 py-1 bg-secondary-container/30 border border-secondary/20 rounded-full text-[10px] font-bold text-secondary uppercase tracking-wider">Active</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-sm text-label-sm">Valid until 23:30</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span class="font-label-sm text-label-sm">ABC-1234</span>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 bg-on-surface-variant/10 py-2.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-on-surface-variant/20 transition-colors">Revoke</button>
+<button class="px-3.5 bg-secondary/10 border border-secondary/20 rounded-lg text-secondary hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined">qr_code_2</span>
+</button>
+</div>
+</div>
+<!-- Pending Visitor Card 3 -->
+<div class="glass-card rounded-xl p-5 border-dashed border-outline-variant relative overflow-hidden bg-surface-container-lowest/50">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase tracking-tighter text-on-surface-variant/60 mb-1">Delivery</span>
+<h3 class="font-title-md text-title-md text-on-surface">Maintenance Service</h3>
+</div>
+<span class="px-2.5 py-1 bg-surface-container border border-outline-variant/50 rounded-full text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Pending</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-label-sm text-label-sm">Tomorrow, 09:00</span>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 border border-outline-variant py-2.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container transition-colors">Cancel Request</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 w-14 h-14 rounded-full bg-primary text-on-primary shadow-xl flex items-center justify-center z-[60] active:scale-90 transition-transform hover:brightness-110">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-surface/95 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg rounded-t-[32px]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/40 gap-1 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold gap-1 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-sm text-label-sm">Visits</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/40 gap-1 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">qr_code_2</span>
+<span class="font-label-sm text-label-sm">QR</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/40 gap-1 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-sm text-label-sm">Notices</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/40 gap-1 hover:text-primary transition-colors active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for tab switching
+        const tabs = document.querySelectorAll('button.flex-1.py-4');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('text-primary');
+                    t.classList.add('text-on-surface-variant/50');
+                    const indicator = t.querySelector('.active-tab-indicator');
+                    if (indicator) indicator.remove();
+                });
+                tab.classList.remove('text-on-surface-variant/50');
+                tab.classList.add('text-primary');
+                const newIndicator = document.createElement('div');
+                newIndicator.className = 'absolute bottom-0 left-0 w-full active-tab-indicator';
+                tab.appendChild(newIndicator);
+            });
+        });
+
+        // Simple animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(15px)';
+            card.style.transition = 'all 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
+            observer.observe(card);
+        });
+    </script>
+</body></html>
