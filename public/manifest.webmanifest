@@ -1,0 +1,41 @@
+{
+  "name": "HANS SYSTEM — Premium Residential Access",
+  "short_name": "HANS",
+  "description": "Concierge-grade visitor access and residential management. Generate secure QR passes and manage every arrival.",
+  "id": "/",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#131313",
+  "theme_color": "#131313",
+  "categories": ["lifestyle", "productivity", "utilities"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New access pass",
+      "short_name": "New pass",
+      "url": "/visits/new"
+    },
+    {
+      "name": "My visits",
+      "short_name": "Visits",
+      "url": "/visits"
+    }
+  ]
+}
